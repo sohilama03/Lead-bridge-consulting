@@ -1,0 +1,1541 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lead Bridge — استبيان اكتشاف العميل</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0A0A0A;
+    --white: #FFFFFF;
+    --gray-50: #F8F8F8;
+    --gray-100: #F0F0F0;
+    --gray-200: #E0E0E0;
+    --gray-400: #999999;
+    --gray-600: #555555;
+    --gray-800: #222222;
+    --accent: #0A0A0A;
+    --accent-light: #1A1A1A;
+    --border: #E8E8E8;
+    --radius: 2px;
+    --radius-lg: 4px;
+    --shadow: 0 1px 3px rgba(0,0,0,0.08), 0 4px 16px rgba(0,0,0,0.04);
+    --shadow-hover: 0 4px 20px rgba(0,0,0,0.12), 0 1px 4px rgba(0,0,0,0.08);
+    --font: 'IBM Plex Sans Arabic', sans-serif;
+    --mono: 'IBM Plex Mono', monospace;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font);
+    background: var(--white);
+    color: var(--black);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── LOGO MARK SVG ── */
+  .logo-mark {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 40px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: var(--black);
+  }
+
+  .nav-brand-text {
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .nav-meta {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--gray-400);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 120px 40px 80px;
+    background: var(--white);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: var(--black);
+    transform: scaleX(0);
+    transform-origin: right;
+    animation: lineIn 1.2s ease forwards 0.3s;
+  }
+
+  @keyframes lineIn {
+    to { transform: scaleX(1); }
+  }
+
+  .hero-grid {
+    max-width: 1100px;
+    margin: 0 auto;
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 380px;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .hero-eyebrow {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gray-400);
+    margin-bottom: 28px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .hero-eyebrow::before {
+    content: '';
+    width: 24px;
+    height: 1px;
+    background: var(--gray-400);
+    flex-shrink: 0;
+  }
+
+  .hero-h1 {
+    font-size: clamp(36px, 5vw, 60px);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    color: var(--black);
+    margin-bottom: 24px;
+  }
+
+  .hero-h1 em {
+    font-style: normal;
+    position: relative;
+    display: inline-block;
+  }
+
+  .hero-h1 em::after {
+    content: '';
+    position: absolute;
+    bottom: 2px;
+    left: 0; right: 0;
+    height: 3px;
+    background: var(--black);
+    opacity: 0.15;
+  }
+
+  .hero-sub {
+    font-size: 18px;
+    color: var(--gray-600);
+    line-height: 1.7;
+    max-width: 480px;
+    margin-bottom: 40px;
+    font-weight: 300;
+  }
+
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--black);
+    color: var(--white);
+    padding: 18px 36px;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-decoration: none;
+    border-radius: var(--radius);
+  }
+
+  .hero-cta:hover {
+    background: var(--gray-800);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-hover);
+  }
+
+  .hero-cta svg {
+    transition: transform 0.2s;
+  }
+
+  .hero-cta:hover svg {
+    transform: translateX(-4px);
+  }
+
+  .hero-card {
+    background: var(--gray-50);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 36px;
+  }
+
+  .hero-card-title {
+    font-size: 12px;
+    font-family: var(--mono);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--gray-400);
+    margin-bottom: 24px;
+  }
+
+  .hero-stat {
+    display: flex;
+    flex-direction: column;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .hero-stat:last-child { border-bottom: none; }
+
+  .hero-stat-val {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: var(--black);
+    line-height: 1;
+  }
+
+  .hero-stat-label {
+    font-size: 13px;
+    color: var(--gray-600);
+    margin-top: 4px;
+  }
+
+  /* ── SECTION COMMON ── */
+  section {
+    padding: 100px 40px;
+  }
+
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gray-400);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .section-label::before {
+    content: '';
+    width: 20px;
+    height: 1px;
+    background: var(--gray-400);
+  }
+
+  .section-h2 {
+    font-size: clamp(28px, 3.5vw, 44px);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+    color: var(--black);
+    margin-bottom: 16px;
+  }
+
+  .section-desc {
+    font-size: 17px;
+    color: var(--gray-600);
+    font-weight: 300;
+    line-height: 1.7;
+    max-width: 560px;
+    margin-bottom: 60px;
+  }
+
+  /* ── BENEFITS ── */
+  #benefits { background: var(--gray-50); }
+
+  .benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+
+  .benefit-card {
+    background: var(--white);
+    padding: 36px 28px;
+    transition: background 0.2s;
+  }
+
+  .benefit-card:hover { background: var(--gray-50); }
+
+  .benefit-icon {
+    width: 44px;
+    height: 44px;
+    background: var(--black);
+    border-radius: var(--radius);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+  }
+
+  .benefit-icon svg { stroke: white; }
+
+  .benefit-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--black);
+    margin-bottom: 10px;
+    letter-spacing: -0.01em;
+  }
+
+  .benefit-text {
+    font-size: 14px;
+    color: var(--gray-600);
+    line-height: 1.65;
+  }
+
+  /* ── FORM SECTION ── */
+  #form-section { background: var(--white); padding: 80px 40px 120px; }
+
+  .form-wrapper {
+    max-width: 760px;
+    margin: 0 auto;
+  }
+
+  /* Progress */
+  .progress-bar-outer {
+    height: 3px;
+    background: var(--gray-100);
+    border-radius: 2px;
+    margin-bottom: 8px;
+    overflow: hidden;
+  }
+
+  .progress-bar-inner {
+    height: 100%;
+    background: var(--black);
+    border-radius: 2px;
+    transition: width 0.5s cubic-bezier(0.4,0,0.2,1);
+  }
+
+  .progress-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 48px;
+  }
+
+  .progress-steps {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--gray-400);
+    letter-spacing: 0.05em;
+  }
+
+  .progress-pct {
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--black);
+  }
+
+  /* Step tabs */
+  .step-tabs {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 48px;
+    flex-wrap: wrap;
+  }
+
+  .step-tab {
+    height: 4px;
+    flex: 1;
+    min-width: 20px;
+    background: var(--gray-100);
+    border-radius: 2px;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .step-tab.done { background: var(--black); }
+  .step-tab.active { background: var(--black); opacity: 0.5; }
+
+  /* Step */
+  .form-step { display: none; }
+  .form-step.active { display: block; animation: fadeSlide 0.35s ease; }
+
+  @keyframes fadeSlide {
+    from { opacity: 0; transform: translateX(16px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  .step-header {
+    margin-bottom: 40px;
+  }
+
+  .step-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gray-400);
+    margin-bottom: 12px;
+  }
+
+  .step-num {
+    width: 20px;
+    height: 20px;
+    background: var(--black);
+    color: var(--white);
+    border-radius: var(--radius);
+    font-size: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--mono);
+  }
+
+  .step-title {
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: var(--black);
+    margin-bottom: 6px;
+  }
+
+  .step-subtitle {
+    font-size: 15px;
+    color: var(--gray-600);
+    font-weight: 300;
+  }
+
+  /* Question groups */
+  .q-group {
+    margin-bottom: 32px;
+  }
+
+  label.q-label {
+    display: block;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--black);
+    margin-bottom: 10px;
+    line-height: 1.5;
+  }
+
+  label.q-label span.q-num {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--gray-400);
+    margin-left: 8px;
+    letter-spacing: 0.05em;
+  }
+
+  input[type="text"],
+  input[type="email"],
+  input[type="number"],
+  textarea,
+  select {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    font-family: var(--font);
+    font-size: 15px;
+    color: var(--black);
+    background: var(--white);
+    transition: border-color 0.2s, box-shadow 0.2s;
+    outline: none;
+    direction: rtl;
+  }
+
+  input:focus, textarea:focus, select:focus {
+    border-color: var(--black);
+    box-shadow: 0 0 0 3px rgba(0,0,0,0.06);
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 100px;
+    line-height: 1.6;
+  }
+
+  /* Checkbox grid */
+  .checkbox-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 8px;
+  }
+
+  .checkbox-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: all 0.15s;
+    user-select: none;
+  }
+
+  .checkbox-item:hover { border-color: var(--gray-400); background: var(--gray-50); }
+
+  .checkbox-item input[type="checkbox"] {
+    width: 16px; height: 16px;
+    accent-color: var(--black);
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+
+  .checkbox-item span {
+    font-size: 14px;
+    color: var(--black);
+    line-height: 1.4;
+  }
+
+  .checkbox-item:has(input:checked) {
+    border-color: var(--black);
+    background: var(--gray-50);
+  }
+
+  /* Form nav */
+  .form-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 48px;
+    padding-top: 32px;
+    border-top: 1px solid var(--border);
+  }
+
+  .btn-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: transparent;
+    color: var(--gray-600);
+    border: 1px solid var(--border);
+    padding: 14px 24px;
+    font-size: 14px;
+    font-family: var(--font);
+    font-weight: 500;
+    cursor: pointer;
+    border-radius: var(--radius);
+    transition: all 0.2s;
+  }
+
+  .btn-back:hover { border-color: var(--gray-400); color: var(--black); }
+
+  .btn-next {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--black);
+    color: var(--white);
+    border: none;
+    padding: 16px 32px;
+    font-size: 15px;
+    font-family: var(--font);
+    font-weight: 600;
+    cursor: pointer;
+    border-radius: var(--radius);
+    transition: all 0.2s;
+    letter-spacing: -0.01em;
+  }
+
+  .btn-next:hover { background: var(--gray-800); transform: translateY(-1px); box-shadow: var(--shadow-hover); }
+
+  /* ── REVIEW ── */
+  .review-section { display: none; }
+  .review-section.active { display: block; animation: fadeSlide 0.35s ease; }
+
+  .review-group {
+    margin-bottom: 32px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+
+  .review-group-title {
+    padding: 14px 20px;
+    background: var(--gray-50);
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+    font-family: var(--mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--gray-600);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .review-edit {
+    font-size: 12px;
+    color: var(--gray-400);
+    cursor: pointer;
+    background: none;
+    border: none;
+    font-family: var(--mono);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    transition: color 0.15s;
+  }
+
+  .review-edit:hover { color: var(--black); }
+
+  .review-row {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 16px;
+  }
+
+  .review-row:last-child { border-bottom: none; }
+
+  .review-q {
+    font-size: 13px;
+    color: var(--gray-600);
+    line-height: 1.5;
+  }
+
+  .review-a {
+    font-size: 14px;
+    color: var(--black);
+    font-weight: 500;
+    line-height: 1.5;
+  }
+
+  /* ── THANK YOU ── */
+  .thankyou-section { display: none; text-align: center; padding: 160px 40px; }
+  .thankyou-section.active { display: flex; flex-direction: column; align-items: center; animation: fadeSlide 0.5s ease; }
+
+  .thankyou-icon {
+    width: 80px;
+    height: 80px;
+    background: var(--black);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 32px;
+  }
+
+  .thankyou-h2 {
+    font-size: 40px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: var(--black);
+    margin-bottom: 16px;
+    max-width: 500px;
+  }
+
+  .thankyou-p {
+    font-size: 17px;
+    color: var(--gray-600);
+    font-weight: 300;
+    max-width: 440px;
+    line-height: 1.7;
+    margin-bottom: 48px;
+  }
+
+  .thankyou-meta {
+    display: flex;
+    gap: 32px;
+    justify-content: center;
+  }
+
+  .thankyou-chip {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--gray-600);
+    font-family: var(--mono);
+    letter-spacing: 0.04em;
+  }
+
+  .thankyou-chip::before {
+    content: '✓';
+    width: 20px;
+    height: 20px;
+    background: var(--black);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--black);
+  }
+
+  .footer-copy {
+    font-size: 13px;
+    color: var(--gray-400);
+    font-family: var(--mono);
+    letter-spacing: 0.04em;
+  }
+
+  /* ── HIDDEN ── */
+  .hidden { display: none !important; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 0 20px; }
+    .hero { padding: 100px 20px 60px; }
+    .hero-grid { grid-template-columns: 1fr; gap: 48px; }
+    .hero-card { display: none; }
+    section { padding: 80px 20px; }
+    #form-section { padding: 60px 20px 100px; }
+    .benefits-grid { grid-template-columns: repeat(2, 1fr); }
+    .review-row { grid-template-columns: 1fr; gap: 6px; }
+    footer { flex-direction: column; gap: 16px; text-align: center; }
+  }
+
+  @media (max-width: 600px) {
+    .hero-h1 { font-size: 32px; }
+    .benefits-grid { grid-template-columns: 1fr; }
+    .form-nav { flex-direction: column-reverse; gap: 12px; }
+    .btn-back, .btn-next { width: 100%; justify-content: center; }
+    .checkbox-grid { grid-template-columns: 1fr; }
+    .thankyou-meta { flex-direction: column; align-items: center; gap: 16px; }
+  }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .submit-error {
+    display: none;
+    align-items: center;
+    gap: 12px;
+    background: #FFF3F3;
+    border: 1px solid #FFCCCC;
+    border-radius: var(--radius);
+    padding: 14px 18px;
+    margin-top: 16px;
+    font-size: 14px;
+    color: #CC0000;
+  }
+
+  /* Divider line */
+  .line-divider {
+    height: 1px;
+    background: var(--border);
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+</style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav>
+  <a href="#" class="nav-brand">
+    <svg class="logo-mark" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="30" y="10" width="40" height="30" fill="#0A0A0A"/>
+      <rect x="10" y="20" width="20" height="60" fill="#0A0A0A"/>
+      <rect x="30" y="60" width="50" height="20" fill="#0A0A0A"/>
+      <rect x="60" y="30" width="20" height="30" rx="4" fill="#0A0A0A"/>
+      <rect x="30" y="20" width="30" height="50" fill="white"/>
+    </svg>
+    <span class="nav-brand-text">Lead Bridge</span>
+  </a>
+  <span class="nav-meta">استبيان ما قبل الاجتماع</span>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero" id="home">
+  <div class="hero-grid container">
+    <div class="hero-content">
+      <div class="hero-eyebrow">استبيان اكتشاف العميل</div>
+      <h1 class="hero-h1">
+        دعنا نتعرف على<br>
+        <em>عملك</em> قبل أن نلتقي
+      </h1>
+      <p class="hero-sub">
+        قبل أن نجلس معاً، نريد أن نفهم عملك، تحدياتك، وأهدافك بعمق — حتى نوجه وقتنا معاً نحو ما يصنع فارقاً حقيقياً.
+      </p>
+      <a href="#form-section" class="hero-cta" onclick="startForm()">
+        ابدأ الاستبيان
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+    <div class="hero-card">
+      <div class="hero-card-title">تفاصيل الاستبيان</div>
+      <div class="hero-stat">
+        <span class="hero-stat-val">8</span>
+        <span class="hero-stat-label">أقسام متكاملة</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-val">30</span>
+        <span class="hero-stat-label">سؤالاً استراتيجياً</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-val">12–15</span>
+        <span class="hero-stat-label">دقيقة للإتمام</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-val">100%</span>
+        <span class="hero-stat-label">سري وخاص</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── BENEFITS ── -->
+<section id="benefits">
+  <div class="container">
+    <div class="section-label">لماذا يستحق وقتك</div>
+    <h2 class="section-h2">اجتماع أفضل يبدأ باستعداد أعمق</h2>
+    <p class="section-desc">إجاباتك تمنحنا السياق الكامل لنقدم استراتيجية مخصصة — لا حلولاً جاهزة.</p>
+    <div class="benefits-grid">
+      <div class="benefit-card">
+        <div class="benefit-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+        </div>
+        <div class="benefit-title">استشارة مخصصة</div>
+        <div class="benefit-text">نبني كل توصية بناءً على واقع عملك الفعلي، لا على قوالب جاهزة.</div>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <div class="benefit-title">وقت أكثر قيمة</div>
+        <div class="benefit-text">ندخل الاجتماع مباشرة في العمق — دون إضاعة وقتكم في الأسئلة الأولية.</div>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        </div>
+        <div class="benefit-title">استراتيجية أسرع</div>
+        <div class="benefit-text">نصل إلى خطة عمل واضحة من الجلسة الأولى دون جولات مطولة من التوضيح.</div>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        </div>
+        <div class="benefit-title">توصيات دقيقة</div>
+        <div class="benefit-text">كل ما ستسمعه في الاجتماع مدروس ومرتبط مباشرة بأهدافك ومؤشرات نجاحك.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="line-divider"></div>
+
+<!-- ── FORM SECTION ── -->
+<section id="form-section">
+  <div class="form-wrapper">
+
+    <!-- Progress -->
+    <div id="progress-area">
+      <div class="progress-bar-outer">
+        <div class="progress-bar-inner" id="progress-bar" style="width:0%"></div>
+      </div>
+      <div class="progress-meta">
+        <span class="progress-steps" id="step-counter">القسم 1 من 8</span>
+        <span class="progress-pct" id="pct-text">0%</span>
+      </div>
+      <div class="step-tabs" id="step-tabs"></div>
+    </div>
+
+    <!-- STEP 1: Company Info -->
+    <div class="form-step active" id="step-1">
+      <div class="step-header">
+        <div class="step-badge"><span class="step-num">1</span> معلومات الشركة</div>
+        <div class="step-title">تعريف بشركتكم</div>
+        <div class="step-subtitle">ابدأ بمعلومات أساسية تساعدنا على فهم طبيعة نشاطكم</div>
+      </div>
+
+      <div class="q-group">
+        <label class="q-label">اسم الشركة <span class="q-num">*</span></label>
+        <input type="text" id="company_name" placeholder="أدخل اسم الشركة">
+      </div>
+      <div class="q-group">
+        <label class="q-label">اسمك الكامل ومسمى وظيفتك</label>
+        <input type="text" id="contact_name" placeholder="مثال: محمد العمري — المدير التنفيذي">
+      </div>
+      <div class="q-group">
+        <label class="q-label">البريد الإلكتروني</label>
+        <input type="email" id="contact_email" placeholder="your@email.com" dir="ltr">
+      </div>
+      <div class="q-group">
+        <label class="q-label">رقم الجوال</label>
+        <input type="text" id="contact_phone" placeholder="+966 5X XXX XXXX" dir="ltr">
+      </div>
+      <div class="q-group">
+        <label class="q-label">مجال عمل الشركة</label>
+        <input type="text" id="company_sector" placeholder="مثال: خدمات هندسية، عقارات، مقاولات...">
+      </div>
+
+      <div class="form-nav">
+        <span></span>
+        <button class="btn-next" onclick="nextStep(1)">التالي <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+      </div>
+    </div>
+
+    <!-- STEP 2: Services & Expansion -->
+    <div class="form-step" id="step-2">
+      <div class="step-header">
+        <div class="step-badge"><span class="step-num">2</span> الخدمات والتوسع</div>
+        <div class="step-title">نشاطكم التجاري</div>
+        <div class="step-subtitle">أخبرونا عن خدماتكم وخطط النمو القادمة</div>
+      </div>
+
+      <div class="q-group">
+        <label class="q-label">ما هي الخدمات الأساسية التي ترغبون في التركيز عليها خلال الفترة القادمة؟ <span class="q-num">01</span></label>
+        <textarea id="q1" placeholder="اذكر الخدمات بالتفصيل..."></textarea>
+      </div>
+      <div class="q-group">
+        <label class="q-label">ما هي أكثر خدمة تحقق أعلى ربح للشركة؟ <span class="q-num">02</span></label>
+        <textarea id="q2" rows="3" placeholder="الخدمة الأكثر ربحية..."></textarea>
+      </div>
+      <div class="q-group">
+        <label class="q-label">ما هي الخدمات الجديدة التي ترغبون في التوسع بها؟ <span class="q-num">03</span></label>
+        <textarea id="q3" rows="3" placeholder="فرص النمو والتوسع..."></textarea>
+      </div>
+      <div class="q-group">
+        <label class="q-label">ما هي المدن أو المناطق المستهدفة حالياً؟ <span class="q-num">04</span></label>
+        <textarea id="q4" rows="3" placeholder="المناطق الجغرافية التي تعملون فيها..."></textarea>
+      </div>
+      <div class="q-group">
+        <label class="q-label">هل يوجد توسع مستقبلي خارج هذه المناطق؟ <span class="q-num">05</span></label>
+        <textarea id="q5" rows="3" placeholder="التوسع الجغرافي المخطط له..."></textarea>
+      </div>
+
+      <div class="form-nav">
+        <button class="btn-back" onclick="prevStep(2)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="transform:rotate(180deg)"><path d="M5 12h14M12 5l7 7-7 7"/></svg> السابق</button>
+        <button class="btn-next" onclick="nextStep(2)">التالي <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+      </div>
+    </div>
+
+    <!-- STEP 3: Marketing Goals -->
+    <div class="form-step" id="step-3">
+      <div class="step-header">
+        <div class="step-badge"><span class="step-num">3</span> الأهداف التسويقية</div>
+        <div class="step-title">أين تريدون أن تكونوا؟</div>
+        <div class="step-subtitle">وضوح الأهداف هو نقطة انطلاق أي استراتيجية ناجحة</div>
+      </div>
+
+      <div class="q-group">
+        <label class="q-label">ما هو الهدف الرئيسي من التسويق خلال الـ 12 شهراً القادمة؟ <span class="q-num">06</span></label>
+        <div class="checkbox-grid">
+          <label class="checkbox-item"><input type="checkbox" name="q6" value="زيادة المبيعات"><span>زيادة المبيعات</span></label>
+          <label class="checkbox-item"><input type="checkbox" name="q6" value="الوعي بالعلامة التجارية"><span>زيادة الوعي بالعلامة التجارية</span></label>
+          <label class="checkbox-item"><input type="checkbox" name="q6" value="عملاء محتملين"><span>الحصول على عملاء محتملين</span></label>
+          <label class="checkbox-item"><input type="checkbox" name="q6" value="التوسع الجغرافي"><span>التوسع الجغرافي</span></label>
+          <label class="checkbox-item"><input type="checkbox" name="q6" value="بناء شراكات"><span>بناء شراكات</span></label>
+          <label class="checkbox-item"><input type="checkbox" name="q6" value="أهداف أخرى"><span>أهداف أخرى</span></label>
+        </div>
+      </div>
+      <div class="q-group">
+        <label class="q-label">كم عدد العملاء المتوقع الحصول عليهم شهرياً؟ <span class="q-num">07</span></label>
+        <input type="text" id="q7" placeholder="مثال: 20 عميلاً محتملاً، 5 صفقات مغلقة...">
+      </div>
+      <div class="q-group">
+        <label class="q-label">ما هو حجم المبيعات المستهدف خلال السنة القادمة؟ <span class="q-num">08</span></label>
+        <input type="text" id="q8" placeholder="مثال: 5 مليون ريال...">
+      </div>
+
+      <div class="form-nav">
+        <button class="btn-back" onclick="prevStep(3)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="transform:rotate(180deg)"><path d="M5 12h14M12 5l7 7-7 7"/></svg> السابق</button>
+        <button class="btn-next" onclick="nextStep(3)">التالي <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+      </div>
+    </div>
+
+    <!-- STEP 4: Target Audience -->
+    <div class="form-step" id="step-4">
+      <div class="step-header">
+        <div class="step-badge"><span class="step-num">4</span> العملاء المستهدفون</div>
+        <div class="step-title">من تخدمون؟</div>
+        <div class="step-subtitle">فهم عميقكم المثالي هو أساس أي رسالة تسويقية مؤثرة</div>
+      </div>
+
+      <div class="q-group">
+        <label class="q-label">من هو العميل المثالي؟ <span class="q-num">09</span></label>
+        <div class="checkbox-grid">
+          <label class="checkbox-item"><input type="checkbox" name="q9" value="أفراد"><span>أفراد</span></label>
+          <label class="checkbox-item"><input type="checkbox" name="q9" value="أصحاب فلل"><span>أصحاب فلل</span></label>
+          <label class="checkbox-item"><input type="checkbox" name="q9" value="أصحاب قصور"><span>أصحاب قصور</span></label>
+          <label class="checkbox-item"><input type="checkbox" name="q9" value="شركات"><span>شركات</span></label>
+          <label class="checkbox-item"><input type="checkbox" name="q9" value="مطورون عقاريون"><span>مطورون عقاريون</span></label>
+          <label class="checkbox-item"><input type="checkbox" name="q9" value="مقاولون"><span>مقاولون</span></label>
+          <label class="checkbox-item"><input type="checkbox" name="q9" value="استشاريون هندسيون"><span>استشاريون هندسيون</span></label>
+          <label class="checkbox-item"><input type="checkbox" name="q9" value="فنادق"><span>فنادق</span></label>
+          <label class="checkbox-item"><input type="checkbox" name="q9" value="جهات حكومية"><span>جهات حكومية</span></label>
+        </div>
+      </div>
+      <div class="q-group">
+        <label class="q-label">من صاحب القرار في الشراء؟ <span class="q-num">10</span></label>
+        <textarea id="q10" rows="3" placeholder="من يملك صلاحية اتخاذ القرار الشرائي..."></textarea>
+      </div>
+      <div class="q-group">
+        <label class="q-label">ما هي أبرز المشاكل التي يحلها منتجكم للعميل؟ <span class="q-num">11</span></label>
+        <textarea id="q11" placeholder="المشاكل والتحديات التي تحلونها..."></textarea>
+      </div>
+      <div class="q-group">
+        <label class="q-label">لماذا يشتري العميل منكم بدلاً من المنافس؟ <span class="q-num">12</span></label>
+        <textarea id="q12" placeholder="عوامل التفضيل والاختيار..."></textarea>
+      </div>
+
+      <div class="form-nav">
+        <button class="btn-back" onclick="prevStep(4)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="transform:rotate(180deg)"><path d="M5 12h14M12 5l7 7-7 7"/></svg> السابق</button>
+        <button class="btn-next" onclick="nextStep(4)">التالي <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+      </div>
+    </div>
+
+    <!-- STEP 5: Competitors -->
+    <div class="form-step" id="step-5">
+      <div class="step-header">
+        <div class="step-badge"><span class="step-num">5</span> المنافسون</div>
+        <div class="step-title">المشهد التنافسي</div>
+        <div class="step-subtitle">فهم المنافسة يمنحنا فرصة لبناء ميزة تنافسية حقيقية</div>
+      </div>
+
+      <div class="q-group">
+        <label class="q-label">من هم أهم المنافسين في السوق؟ <span class="q-num">13</span></label>
+        <textarea id="q13" rows="3" placeholder="اذكر أبرز المنافسين..."></textarea>
+      </div>
+      <div class="q-group">
+        <label class="q-label">ما هي نقاط قوة المنافسين؟ <span class="q-num">14</span></label>
+        <textarea id="q14" rows="3" placeholder="ما الذي يتميز به المنافسون؟"></textarea>
+      </div>
+      <div class="q-group">
+        <label class="q-label">ما هي نقاط ضعف المنافسين؟ <span class="q-num">15</span></label>
+        <textarea id="q15" rows="3" placeholder="الثغرات والفرص في السوق..."></textarea>
+      </div>
+      <div class="q-group">
+        <label class="q-label">ما الذي يميزكم عن المنافسين؟ <span class="q-num">16</span></label>
+        <textarea id="q16" placeholder="عرض القيمة الفريد لشركتكم..."></textarea>
+      </div>
+
+      <div class="form-nav">
+        <button class="btn-back" onclick="prevStep(5)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="transform:rotate(180deg)"><path d="M5 12h14M12 5l7 7-7 7"/></svg> السابق</button>
+        <button class="btn-next" onclick="nextStep(5)">التالي <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+      </div>
+    </div>
+
+    <!-- STEP 6: Current Marketing & Sales -->
+    <div class="form-step" id="step-6">
+      <div class="step-header">
+        <div class="step-badge"><span class="step-num">6</span> الوضع التسويقي والمبيعات</div>
+        <div class="step-title">ما الذي تفعلونه الآن؟</div>
+        <div class="step-subtitle">نريد أن نفهم نقطة انطلاقكم الحالية لنبني عليها</div>
+      </div>
+
+      <div class="q-group">
+        <label class="q-label">ما هي قنوات التسويق المستخدمة حالياً؟ <span class="q-num">17</span></label>
+        <div class="checkbox-grid">
+          <label class="checkbox-item"><input type="checkbox" name="q17" value="Google"><span>Google</span></label>
+          <label class="checkbox-item"><input type="checkbox" name="q17" value="Instagram"><span>Instagram</span></label>
+          <label class="checkbox-item"><input type="checkbox" name="q17" value="Snapchat"><span>Snapchat</span></label>
+          <label class="checkbox-item"><input type="checkbox" name="q17" value="TikTok"><span>TikTok</span></label>
+          <label class="checkbox-item"><input type="checkbox" name="q17" value="Facebook"><span>Facebook</span></label>
+          <label class="checkbox-item"><input type="checkbox" name="q17" value="LinkedIn"><span>LinkedIn</span></label>
+          <label class="checkbox-item"><input type="checkbox" name="q17" value="Email Marketing"><span>Email Marketing</span></label>
+          <label class="checkbox-item"><input type="checkbox" name="q17" value="أخرى"><span>أخرى</span></label>
+        </div>
+      </div>
+      <div class="q-group">
+        <label class="q-label">ما هي أفضل قناة تحقق نتائج حالياً؟ <span class="q-num">18</span></label>
+        <input type="text" id="q18" placeholder="القناة الأكثر فعالية...">
+      </div>
+      <div class="q-group">
+        <label class="q-label">هل تم تشغيل حملات إعلانية سابقاً؟ <span class="q-num">19</span></label>
+        <textarea id="q19" rows="3" placeholder="تجارب إعلانية سابقة ونتائجها..."></textarea>
+      </div>
+      <div class="q-group">
+        <label class="q-label">ما متوسط الميزانية الإعلانية الشهرية؟ <span class="q-num">20</span></label>
+        <input type="text" id="q20" placeholder="مثال: 10,000 ريال شهرياً...">
+      </div>
+      <div class="q-group">
+        <label class="q-label">كيف يصل العميل إليكم حالياً؟ <span class="q-num">21</span></label>
+        <textarea id="q21" rows="3" placeholder="قنوات الاكتساب الحالية..."></textarea>
+      </div>
+      <div class="q-group">
+        <label class="q-label">ما هي خطوات البيع الحالية؟ <span class="q-num">22</span></label>
+        <textarea id="q22" rows="3" placeholder="مسار البيع من الاتصال الأول حتى الإغلاق..."></textarea>
+      </div>
+      <div class="q-group">
+        <label class="q-label">كم نسبة تحويل العملاء المحتملين إلى مبيعات؟ <span class="q-num">23</span></label>
+        <input type="text" id="q23" placeholder="مثال: 20%">
+      </div>
+      <div class="q-group">
+        <label class="q-label">ما هي أبرز أسباب فقدان العملاء؟ <span class="q-num">24</span></label>
+        <textarea id="q24" rows="3" placeholder="لماذا يختار بعض العملاء المنافسين؟"></textarea>
+      </div>
+
+      <div class="form-nav">
+        <button class="btn-back" onclick="prevStep(6)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="transform:rotate(180deg)"><path d="M5 12h14M12 5l7 7-7 7"/></svg> السابق</button>
+        <button class="btn-next" onclick="nextStep(6)">التالي <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+      </div>
+    </div>
+
+    <!-- STEP 7: Content & Brand -->
+    <div class="form-step" id="step-7">
+      <div class="step-header">
+        <div class="step-badge"><span class="step-num">7</span> المحتوى والهوية</div>
+        <div class="step-title">أصولكم الرقمية</div>
+        <div class="step-subtitle">ما لديكم من محتوى وهوية يؤثر مباشرة على الاستراتيجية</div>
+      </div>
+
+      <div class="q-group">
+        <label class="q-label">هل يوجد دليل هوية بصرية (Brand Guidelines)؟ <span class="q-num">25</span></label>
+        <input type="text" id="q25" placeholder="نعم / لا / قيد التطوير...">
+      </div>
+      <div class="q-group">
+        <label class="q-label">هل يوجد مكتبة صور وفيديوهات للمشاريع؟ <span class="q-num">26</span></label>
+        <textarea id="q26" rows="3" placeholder="المحتوى البصري المتاح..."></textarea>
+      </div>
+      <div class="q-group">
+        <label class="q-label">هل يوجد شهادات عملاء وقصص نجاح؟ <span class="q-num">27</span></label>
+        <textarea id="q27" rows="3" placeholder="شهادات، تقييمات، دراسات حالة..."></textarea>
+      </div>
+      <div class="q-group">
+        <label class="q-label">ما الرسالة الرئيسية التي تريد الشركة إيصالها للسوق؟ <span class="q-num">28</span></label>
+        <textarea id="q28" placeholder="العبارة أو المفهوم الذي يجسد شركتكم..."></textarea>
+      </div>
+
+      <div class="form-nav">
+        <button class="btn-back" onclick="prevStep(7)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="transform:rotate(180deg)"><path d="M5 12h14M12 5l7 7-7 7"/></svg> السابق</button>
+        <button class="btn-next" onclick="nextStep(7)">التالي <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+      </div>
+    </div>
+
+    <!-- STEP 8: Success Metrics & Notes -->
+    <div class="form-step" id="step-8">
+      <div class="step-header">
+        <div class="step-badge"><span class="step-num">8</span> مؤشرات النجاح</div>
+        <div class="step-title">كيف تعرفون أننا نجحنا؟</div>
+        <div class="step-subtitle">القسم الأخير — وأهم سؤال في الاستبيان</div>
+      </div>
+
+      <div class="q-group">
+        <label class="q-label">كيف ستقيسون نجاح الحملة التسويقية؟ <span class="q-num">29</span></label>
+        <div class="checkbox-grid">
+          <label class="checkbox-item"><input type="checkbox" name="q29" value="عدد العملاء المحتملين"><span>عدد العملاء المحتملين</span></label>
+          <label class="checkbox-item"><input type="checkbox" name="q29" value="حجم المبيعات"><span>حجم المبيعات</span></label>
+          <label class="checkbox-item"><input type="checkbox" name="q29" value="تكلفة الحصول على العميل"><span>تكلفة الحصول على العميل</span></label>
+          <label class="checkbox-item"><input type="checkbox" name="q29" value="نسبة التحويل"><span>نسبة التحويل</span></label>
+          <label class="checkbox-item"><input type="checkbox" name="q29" value="الوعي بالعلامة التجارية"><span>الوعي بالعلامة التجارية</span></label>
+        </div>
+      </div>
+      <div class="q-group">
+        <label class="q-label">ما هو المتوقع من Lead Bridge خلال أول 90 يوم؟ <span class="q-num">30</span></label>
+        <textarea id="q30" placeholder="توقعاتكم الواضحة والقابلة للقياس..."></textarea>
+      </div>
+      <div class="q-group">
+        <label class="q-label">ملاحظات إضافية أو أي معلومات تودون مشاركتها</label>
+        <textarea id="q_notes" rows="5" placeholder="أي تفاصيل إضافية تعتقدون أنها مهمة..."></textarea>
+      </div>
+
+      <div class="form-nav">
+        <button class="btn-back" onclick="prevStep(8)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="transform:rotate(180deg)"><path d="M5 12h14M12 5l7 7-7 7"/></svg> السابق</button>
+        <button class="btn-next" onclick="goToReview()">مراجعة الإجابات <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+      </div>
+    </div>
+
+    <!-- REVIEW -->
+    <div class="review-section" id="review-section">
+      <div class="step-header">
+        <div class="step-badge"><span class="step-num" style="background:#0A0A0A">✓</span> المراجعة</div>
+        <div class="step-title">راجع إجاباتك قبل الإرسال</div>
+        <div class="step-subtitle">تأكد من صحة جميع المعلومات — يمكنك التعديل في أي قسم</div>
+      </div>
+
+      <div id="review-content"></div>
+
+      <div class="form-nav">
+        <button class="btn-back" onclick="backFromReview()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="transform:rotate(180deg)"><path d="M5 12h14M12 5l7 7-7 7"/></svg> تعديل الإجابات</button>
+        <button class="btn-next" onclick="submitForm()">إرسال الاستبيان <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></button>
+      </div>
+      <div class="submit-error" id="submit-error">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        حدث خطأ أثناء الإرسال. تحقق من اتصالك بالإنترنت وحاول مجدداً.
+      </div>
+    </div>
+
+    <!-- THANK YOU -->
+    <div class="thankyou-section" id="thankyou-section">
+      <div class="thankyou-icon">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+      </div>
+      <h2 class="thankyou-h2">شكراً — استلمنا استبيانكم</h2>
+      <p class="thankyou-p">
+        سنراجع إجاباتكم بعناية قبل اجتماعنا ونأتي مستعدين بأفكار واستراتيجيات مخصصة لعملكم. نتطلع للقاء معكم.
+      </p>
+      <div class="thankyou-meta">
+        <div class="thankyou-chip">تم استلام الاستبيان</div>
+        <div class="thankyou-chip">سيتم المراجعة قبل الاجتماع</div>
+        <div class="thankyou-chip">معلوماتك سرية تماماً</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-brand">
+    <svg class="logo-mark" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="30" y="10" width="40" height="30" fill="#0A0A0A"/>
+      <rect x="10" y="20" width="20" height="60" fill="#0A0A0A"/>
+      <rect x="30" y="60" width="50" height="20" fill="#0A0A0A"/>
+      <rect x="60" y="30" width="20" height="30" rx="4" fill="#0A0A0A"/>
+      <rect x="30" y="20" width="30" height="50" fill="white"/>
+    </svg>
+    Lead Bridge™
+  </div>
+  <div class="footer-copy">جميع المعلومات سرية · Lead Bridge 2025</div>
+</footer>
+
+<script>
+  const TOTAL_STEPS = 8;
+  let currentStep = 1;
+
+  // Build step tabs
+  function buildTabs() {
+    const container = document.getElementById('step-tabs');
+    container.innerHTML = '';
+    for (let i = 1; i <= TOTAL_STEPS; i++) {
+      const t = document.createElement('div');
+      t.className = 'step-tab' + (i < currentStep ? ' done' : i === currentStep ? ' active' : '');
+      t.onclick = () => { if (i <= currentStep) jumpToStep(i); };
+      container.appendChild(t);
+    }
+  }
+
+  function updateProgress(step) {
+    const pct = Math.round(((step - 1) / TOTAL_STEPS) * 100);
+    document.getElementById('progress-bar').style.width = pct + '%';
+    document.getElementById('pct-text').textContent = pct + '%';
+    document.getElementById('step-counter').textContent = `القسم ${step} من ${TOTAL_STEPS}`;
+    buildTabs();
+  }
+
+  function showStep(n) {
+    document.querySelectorAll('.form-step').forEach(s => s.classList.remove('active'));
+    document.getElementById('review-section').classList.remove('active');
+    document.getElementById('thankyou-section').classList.remove('active');
+    document.getElementById('progress-area').style.display = '';
+    const s = document.getElementById('step-' + n);
+    if (s) s.classList.add('active');
+    window.scrollTo({ top: document.getElementById('form-section').offsetTop - 80, behavior: 'smooth' });
+  }
+
+  function nextStep(from) {
+    if (from < TOTAL_STEPS) {
+      currentStep = from + 1;
+      showStep(currentStep);
+      updateProgress(currentStep);
+    }
+  }
+
+  function prevStep(from) {
+    if (from > 1) {
+      currentStep = from - 1;
+      showStep(currentStep);
+      updateProgress(currentStep);
+    }
+  }
+
+  function jumpToStep(n) {
+    currentStep = n;
+    showStep(n);
+    updateProgress(n);
+  }
+
+  function startForm() {
+    currentStep = 1;
+    showStep(1);
+    updateProgress(1);
+    setTimeout(() => window.scrollTo({ top: document.getElementById('form-section').offsetTop - 80, behavior: 'smooth' }), 100);
+  }
+
+  function getChecked(name) {
+    return Array.from(document.querySelectorAll(`input[name="${name}"]:checked`)).map(c => c.value).join('، ');
+  }
+
+  function val(id) {
+    const el = document.getElementById(id);
+    return el ? el.value.trim() : '';
+  }
+
+  function goToReview() {
+    const groups = [
+      {
+        title: 'معلومات الشركة',
+        step: 1,
+        rows: [
+          { q: 'اسم الشركة', a: val('company_name') },
+          { q: 'الاسم والمسمى الوظيفي', a: val('contact_name') },
+          { q: 'البريد الإلكتروني', a: val('contact_email') },
+          { q: 'رقم الجوال', a: val('contact_phone') },
+          { q: 'مجال العمل', a: val('company_sector') },
+        ]
+      },
+      {
+        title: 'الخدمات والتوسع',
+        step: 2,
+        rows: [
+          { q: 'الخدمات الأساسية', a: val('q1') },
+          { q: 'أعلى خدمة ربحاً', a: val('q2') },
+          { q: 'خدمات التوسع', a: val('q3') },
+          { q: 'المناطق المستهدفة', a: val('q4') },
+          { q: 'التوسع المستقبلي', a: val('q5') },
+        ]
+      },
+      {
+        title: 'الأهداف التسويقية',
+        step: 3,
+        rows: [
+          { q: 'الهدف التسويقي', a: getChecked('q6') },
+          { q: 'العملاء المستهدفون شهرياً', a: val('q7') },
+          { q: 'هدف المبيعات السنوي', a: val('q8') },
+        ]
+      },
+      {
+        title: 'العملاء المستهدفون',
+        step: 4,
+        rows: [
+          { q: 'العميل المثالي', a: getChecked('q9') },
+          { q: 'صاحب قرار الشراء', a: val('q10') },
+          { q: 'المشاكل التي يحلها المنتج', a: val('q11') },
+          { q: 'سبب الاختيار على المنافس', a: val('q12') },
+        ]
+      },
+      {
+        title: 'المنافسون',
+        step: 5,
+        rows: [
+          { q: 'أهم المنافسين', a: val('q13') },
+          { q: 'نقاط قوة المنافسين', a: val('q14') },
+          { q: 'نقاط ضعف المنافسين', a: val('q15') },
+          { q: 'الميزة التنافسية', a: val('q16') },
+        ]
+      },
+      {
+        title: 'التسويق والمبيعات الحالية',
+        step: 6,
+        rows: [
+          { q: 'قنوات التسويق', a: getChecked('q17') },
+          { q: 'أفضل قناة', a: val('q18') },
+          { q: 'حملات سابقة', a: val('q19') },
+          { q: 'الميزانية الشهرية', a: val('q20') },
+          { q: 'كيف يصل العميل', a: val('q21') },
+          { q: 'خطوات البيع', a: val('q22') },
+          { q: 'نسبة التحويل', a: val('q23') },
+          { q: 'أسباب فقدان العملاء', a: val('q24') },
+        ]
+      },
+      {
+        title: 'المحتوى والهوية',
+        step: 7,
+        rows: [
+          { q: 'دليل الهوية البصرية', a: val('q25') },
+          { q: 'مكتبة الصور والفيديو', a: val('q26') },
+          { q: 'شهادات العملاء', a: val('q27') },
+          { q: 'الرسالة الرئيسية', a: val('q28') },
+        ]
+      },
+      {
+        title: 'مؤشرات النجاح',
+        step: 8,
+        rows: [
+          { q: 'مقاييس النجاح', a: getChecked('q29') },
+          { q: 'المتوقع خلال 90 يوم', a: val('q30') },
+          { q: 'ملاحظات إضافية', a: val('q_notes') },
+        ]
+      }
+    ];
+
+    const container = document.getElementById('review-content');
+    container.innerHTML = groups.map(g => `
+      <div class="review-group">
+        <div class="review-group-title">
+          ${g.title}
+          <button class="review-edit" onclick="jumpToStep(${g.step})">تعديل</button>
+        </div>
+        ${g.rows.map(r => `
+          <div class="review-row">
+            <div class="review-q">${r.q}</div>
+            <div class="review-a">${r.a || '<span style="color:#999;font-weight:400;font-size:13px;">لم تتم الإجابة</span>'}</div>
+          </div>
+        `).join('')}
+      </div>
+    `).join('');
+
+    document.querySelectorAll('.form-step').forEach(s => s.classList.remove('active'));
+    document.getElementById('progress-area').style.display = '';
+    document.getElementById('review-section').classList.add('active');
+
+    // Update progress to 100%
+    document.getElementById('progress-bar').style.width = '100%';
+    document.getElementById('pct-text').textContent = '100%';
+    document.getElementById('step-counter').textContent = 'مراجعة الإجابات';
+
+    const tabs = document.querySelectorAll('.step-tab');
+    tabs.forEach(t => t.classList.add('done'));
+
+    window.scrollTo({ top: document.getElementById('form-section').offsetTop - 80, behavior: 'smooth' });
+  }
+
+  function backFromReview() {
+    currentStep = 8;
+    showStep(8);
+    updateProgress(8);
+  }
+
+  async function submitForm() {
+    const btn = document.querySelector('#review-section .btn-next');
+    btn.disabled = true;
+    btn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="animation:spin 1s linear infinite"><path d="M21 12a9 9 0 11-6.219-8.56"/></svg> جارٍ الإرسال...';
+
+    // Collect all data
+    const data = {
+      // Company Info
+      'اسم الشركة': val('company_name'),
+      'الاسم والمسمى الوظيفي': val('contact_name'),
+      'البريد الإلكتروني': val('contact_email'),
+      'رقم الجوال': val('contact_phone'),
+      'مجال العمل': val('company_sector'),
+      // Services
+      'الخدمات الأساسية': val('q1'),
+      'أعلى خدمة ربحاً': val('q2'),
+      'خدمات التوسع': val('q3'),
+      'المناطق المستهدفة': val('q4'),
+      'التوسع المستقبلي': val('q5'),
+      // Goals
+      'الهدف التسويقي': getChecked('q6'),
+      'العملاء المستهدفون شهرياً': val('q7'),
+      'هدف المبيعات السنوي': val('q8'),
+      // Audience
+      'العميل المثالي': getChecked('q9'),
+      'صاحب قرار الشراء': val('q10'),
+      'المشاكل التي يحلها المنتج': val('q11'),
+      'سبب الاختيار على المنافس': val('q12'),
+      // Competitors
+      'أهم المنافسين': val('q13'),
+      'نقاط قوة المنافسين': val('q14'),
+      'نقاط ضعف المنافسين': val('q15'),
+      'الميزة التنافسية': val('q16'),
+      // Marketing & Sales
+      'قنوات التسويق': getChecked('q17'),
+      'أفضل قناة': val('q18'),
+      'حملات سابقة': val('q19'),
+      'الميزانية الشهرية': val('q20'),
+      'كيف يصل العميل': val('q21'),
+      'خطوات البيع': val('q22'),
+      'نسبة التحويل': val('q23'),
+      'أسباب فقدان العملاء': val('q24'),
+      // Content
+      'دليل الهوية البصرية': val('q25'),
+      'مكتبة الصور والفيديو': val('q26'),
+      'شهادات العملاء': val('q27'),
+      'الرسالة الرئيسية': val('q28'),
+      // Success
+      'مقاييس النجاح': getChecked('q29'),
+      'المتوقع خلال 90 يوم': val('q30'),
+      'ملاحظات إضافية': val('q_notes'),
+    };
+
+    // Build readable email body
+    const subject = `استبيان اكتشاف عميل جديد — ${val('company_name') || 'غير محدد'}`;
+
+    try {
+      const response = await fetch('https://formspree.io/f/mrevybka', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({ ...data, _subject: subject })
+      });
+
+      if (response.ok) {
+        document.getElementById('review-section').classList.remove('active');
+        document.getElementById('progress-area').style.display = 'none';
+        document.getElementById('thankyou-section').classList.add('active');
+        window.scrollTo({ top: document.getElementById('form-section').offsetTop - 80, behavior: 'smooth' });
+      } else {
+        const json = await response.json();
+        throw new Error(json.error || 'فشل الإرسال');
+      }
+    } catch (err) {
+      btn.disabled = false;
+      btn.innerHTML = 'إرسال الاستبيان <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>';
+      const errBox = document.getElementById('submit-error');
+      errBox.style.display = 'flex';
+      setTimeout(() => errBox.style.display = 'none', 6000);
+    }
+  }
+
+  // Init tabs
+  buildTabs();
+</script>
+
+</body>
+</html>
